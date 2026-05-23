@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brasserie Dichtbij — Amersfoort</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f9f5ef;
+      --dark: #1a1713;
+      --brown: #6b4f3a;
+      --gold: #c9a96e;
+      --text: #3a3530;
+      --muted: #8a7e75;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(249,245,239,0.97);
+      box-shadow: 0 1px 20px rgba(0,0,0,0.08);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--dark);
+      color: var(--cream) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2px;
+    }
+    .nav-cta:hover { background: var(--brown); color: var(--cream) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem 4rem 5rem;
+    }
+    .hero-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--brown);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 0.85rem 2rem;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--brown); }
+    .btn-secondary {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+    .btn-secondary:hover { color: var(--brown); }
+
+    .hero-badge {
+      margin-top: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .hero-badge-line {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .hero-badge span {
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      background: var(--brown);
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #6b4f3a 0%, #3a2a1e 60%, #1a1713 100%);
+    }
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image: repeating-linear-gradient(
+        45deg,
+        #fff 0, #fff 1px,
+        transparent 0, transparent 50%
+      );
+      background-size: 20px 20px;
+    }
+    .hero-right-content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 3rem;
+    }
+    .hero-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.4;
+      margin-bottom: 1rem;
+    }
+    .hero-quote-author {
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* OPENING STRIP */
+    .opening-strip {
+      background: var(--dark);
+      padding: 1.2rem 5rem;
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      overflow-x: auto;
+    }
+    .opening-strip-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .opening-hours-list {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .opening-hours-list li {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+      white-space: nowrap;
+    }
+    .opening-hours-list li strong {
+      color: #fff;
+      margin-right: 0.4rem;
+    }
+    .opening-hours-list li.closed {
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* SECTIONS */
+    section { padding: 6rem 5rem; }
+
+    .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.75;
+    }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-box-main {
+      background: var(--brown);
+      border-radius: 4px;
+      height: 420px;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-box-main::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #8b6550 0%, #3a2a1e 100%);
+      opacity: 0.9;
+    }
+    .about-box-main-inner {
+      position: relative;
+      z-index: 1;
+      padding: 2.5rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .about-box-main-inner p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.5;
+    }
+    .about-box-float {
+      position: absolute;
+      bottom: -2rem;
+      right: -2rem;
+      background: var(--gold);
+      padding: 1.5rem 2rem;
+      border-radius: 4px;
+    }
+    .about-box-float .number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1;
+    }
+    .about-box-float .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dark);
+      opacity: 0.7;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+    .feature-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin-top: 0.5rem;
+      flex-shrink: 0;
+    }
+    .feature-item p {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* MENU */
+    .menu-section {
+      background: var(--dark);
+      color: var(--cream);
+    }
+    .menu-section .section-title { color: var(--cream); }
+    .menu-section .section-sub { color: rgba(255,255,255,0.5); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 4rem;
+      background: rgba(255,255,255,0.08);
+    }
+    .menu-card {
+      background: var(--dark);
+      padding: 2.5rem;
+      transition: background 0.2s;
+    }
+    .menu-card:hover { background: #252119; }
+    .menu-card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .menu-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--cream);
+      margin-bottom: 0.6rem;
+    }
+    .menu-card p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+    }
+    .menu-card-price {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      border: 1px solid rgba(201,169,110,0.3);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+    }
+
+    .menu-weekmenu {
+      margin-top: 3rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 2rem 2.5rem;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    .menu-weekmenu-left h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+    }
+    .menu-weekmenu-left p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+    }
+    .menu-weekmenu-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* EXPERIENCES */
+    .experiences {
+      background: #f2ece2;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .exp-card {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 4px;
+      text-align: center;
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .exp-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    }
+    .exp-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+    .exp-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .exp-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* GROUPS */
+    .groups {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .groups-visual {
+      background: var(--dark);
+      border-radius: 4px;
+      height: 400px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .groups-visual-inner {
+      text-align: center;
+      padding: 2rem;
+    }
+    .groups-visual-inner .big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+    }
+    .groups-visual-inner .tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: rgba(255,255,255,0.85);
+      font-style: italic;
+      margin-top: -1rem;
+    }
+    .groups-list {
+      list-style: none;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .groups-list li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .groups-list-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--gold);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* CONTACT */
+    .contact-section {
+      background: var(--dark);
+      color: var(--cream);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      margin-top: 4rem;
+    }
+    .contact-info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .contact-info-list li {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+    .contact-info-list .ci-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      min-width: 80px;
+      padding-top: 2px;
+    }
+    .contact-info-list .ci-value {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+    }
+    .contact-info-list a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+    }
+    .contact-info-list a:hover { color: var(--gold); }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .hours-table tr {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .hours-table td {
+      padding: 0.7rem 0;
+      font-size: 0.9rem;
+    }
+    .hours-table td:first-child {
+      color: rgba(255,255,255,0.4);
+      width: 140px;
+    }
+    .hours-table td:last-child {
+      color: rgba(255,255,255,0.8);
+    }
+    .hours-table tr.closed td { color: rgba(255,255,255,0.2); }
+
+    .contact-cta {
+      margin-top: 2.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 1rem 2rem;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: opacity 0.2s;
+    }
+    .contact-cta:hover { opacity: 0.85; }
+
+    /* FOOTER */
+    footer {
+      background: #111009;
+      padding: 2rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    footer .f-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.5);
+    }
+    footer .f-copy {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.2);
+    }
+    footer .f-social {
+      display: flex;
+      gap: 1rem;
+    }
+    footer .f-social a {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    footer .f-social a:hover { color: var(--gold); }
+
+    /* DIVIDER */
+    .divider {
+      width: 40px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1.5rem 0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .opening-strip { padding: 1.2rem 1.5rem; gap: 1.5rem; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 7rem 1.5rem 3rem; }
+      .hero-right { height: 280px; }
+      .about { grid-template-columns: 1fr; gap: 3rem; }
+      .about-box-float { display: none; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .exp-grid { grid-template-columns: 1fr 1fr; }
+      .groups { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      footer { padding: 1.5rem; flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .exp-grid { grid-template-columns: 1fr; }
+      .about-features { grid-template-columns: 1fr; }
+      .menu-weekmenu { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">Brasserie Dichtbij</a>
+    <ul class="nav-links">
+      <li><a href="#over-ons">Over ons</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#arrangementen">Arrangementen</a></li>
+      <li><a href="#groepen">Groepen</a></li>
+      <li><a href="#contact" class="nav-cta">Reserveren</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0;">
+    <div class="hero-left">
+      <p class="hero-tag">Brasserie Dichtbij &mdash; Amersfoort Centrum</p>
+      <h1>Lekker eten,<br><em>dichtbij huis.</em></h1>
+      <p class="hero-sub">Een warme brasserie midden in Amersfoort waar iedereen welkom is. Van een snelle lunch tot een uitgebreid diner — betaalbaar en zonder poespas.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">Bekijk het menu</a>
+        <a href="#contact" class="btn-secondary">Reserveer een tafel</a>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-line"></div>
+        <span>Arnhemsestraat 27, Amersfoort &nbsp;|&nbsp; Genomineerd Leukste Restaurant</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-pattern"></div>
+      <div class="hero-right-content">
+        <p class="hero-quote">"Voor ieder wel iets lekkers."</p>
+        <p class="hero-quote-author">Brasserie Dichtbij, Amersfoort</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPENING STRIP -->
+  <div class="opening-strip">
+    <span class="opening-strip-label">Openingstijden</span>
+    <ul class="opening-hours-list">
+      <li class="closed"><strong>Ma</strong>Gesloten</li>
+      <li><strong>Di &amp; Wo</strong>11:00 – 16:00</li>
+      <li><strong>Do &amp; Vr</strong>11:00 – 17:00</li>
+      <li><strong>Za</strong>11:00 – 17:00</li>
+      <li><strong>Zo</strong>12:00 – 16:00 <span style="opacity:0.5">(1e &amp; laatste)</span></li>
+    </ul>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="over-ons" style="padding: 6rem 5rem;">
+    <div class="about">
+      <div class="about-visual">
+        <div class="about-box-main">
+          <div class="about-box-main-inner">
+            <p>"Een plek waar je altijd terecht kunt voor een goed gesprek en een lekker bord eten."</p>
+          </div>
+        </div>
+        <div class="about-box-float">
+          <div class="number">2017</div>
+          <div class="label">Genomineerd<br>Leukste Restaurant</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-tag">Over ons</p>
+        <h2 class="section-title">Een brasserie zoals het hoort te zijn</h2>
+        <div class="divider"></div>
+        <p class="section-sub">Brasserie Dichtbij staat voor eerlijk, betaalbaar en lekker eten midden in het hart van Amersfoort. We geloven dat goed eten voor iedereen toegankelijk moet zijn — zonder ingewikkelde reserveringssystemen of verborgen kosten.</p>
+        <div class="about-features">
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <p>Diverse menukaart voor ieder smaak</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <p>Betaalbare weekmenu's vanaf €14,95</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <p>Eerste verdieping voor groepen</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <p>Cadeaukaarten beschikbaar</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <p>Verse koffie &amp; specialiteiten</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <p>Lunches, borrels &amp; diners</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="menu-section" style="padding: 6rem 5rem;">
+    <p class="section-tag">Wat we serveren</p>
+    <h2 class="section-title">Het menu</h2>
+    <p class="section-sub">Van ontbijt tot diner, van broodjes tot warme gerechten. Er is altijd wel iets dat past bij jouw moment.</p>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-icon">🥗</div>
+        <h3>Lunch</h3>
+        <p>Verse broodjes, salades en lichte warme gerechten. Perfect voor een snelle hap of een rustige middag.</p>
+        <span class="menu-card-price">Di t/m Za vanaf 11:00</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-icon">🍽</div>
+        <h3>Diner</h3>
+        <p>Complete menu's met voorgerecht, hoofdgerecht en dessert. Wekelijks wisselend en altijd vers bereid.</p>
+        <span class="menu-card-price">Weekmenu €14,95</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-icon">☕</div>
+        <h3>Ontbijt</h3>
+        <p>Begin de dag goed met een uitgebreid ontbijt. Verse koffie, vers sap en alles wat je nodig hebt.</p>
+        <span class="menu-card-price">Weekends beschikbaar</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-icon">🥂</div>
+        <h3>Borrel</h3>
+        <p>Cocktails, bieren, wijnen en borrelplanken voor een gezellige middag of avond met vrienden of collega's.</p>
+        <span class="menu-card-price">Elke dag</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-icon">🥤</div>
+        <h3>Smoothies &amp; Koffie</h3>
+        <p>Verse smoothies, specialty koffies en andere niet-alcoholische drankspecialiteiten.</p>
+        <span class="menu-card-price">Hele dag</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-icon">🎁</div>
+        <h3>Cadeaukaarten</h3>
+        <p>Geef de smaak van Brasserie Dichtbij cadeau. Beschikbaar in verschillende bedragen, met persoonlijke tekst.</p>
+        <span class="menu-card-price">Op aanvraag</span>
+      </div>
+    </div>
+
+    <div class="menu-weekmenu">
+      <div class="menu-weekmenu-left">
+        <h3>Weekmenu — altijd verrassend</h3>
+        <p>Elke week een nieuw drie-gangenmenu met verse, seizoensgebonden ingrediënten. Altijd voor een vaste prijs.</p>
+      </div>
+      <div class="menu-weekmenu-price">€14,95</div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCES -->
+  <section id="arrangementen" class="experiences" style="padding: 6rem 5rem;">
+    <p class="section-tag">Bijzondere momenten</p>
+    <h2 class="section-title">Arrangementen &amp; belevenissen</h2>
+    <p class="section-sub">Meer dan een maaltijd. Beleef een middag of avond die je bijblijft.</p>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-icon">☕</div>
+        <h3>High Coffee</h3>
+        <p>Een luxe koffieservering met bijpassende hapjes. Ideaal voor een bijzonder uitje.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🍷</div>
+        <h3>High Wine</h3>
+        <p>Proef een selectie wijnen, zorgvuldig gecombineerd met passende amuses.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🍺</div>
+        <h3>High Beer</h3>
+        <p>Ontdek bijzondere bieren en leer alles over smaak en brouwen. Origineel en gezellig.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🫖</div>
+        <h3>High Tea</h3>
+        <p>Klassiek thee-arrangement met diverse zoete en hartige hapjes. Perfect voor een middag uit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROUPS -->
+  <section id="groepen" style="padding: 6rem 5rem;">
+    <div class="groups">
+      <div>
+        <p class="section-tag">Voor groepen</p>
+        <h2 class="section-title">De eerste verdieping is van jullie</h2>
+        <div class="divider"></div>
+        <p class="section-sub">Verjaardagen, familielunches, bedrijfsuitjes, jubilea — de eerste verdieping van Brasserie Dichtbij is volledig inzetbaar voor jullie evenement.</p>
+        <ul class="groups-list">
+          <li>
+            <div class="groups-list-icon">🎂</div>
+            <span>Verjaardagen &amp; jubilea</span>
+          </li>
+          <li>
+            <div class="groups-list-icon">👨‍👩‍👧‍👦</div>
+            <span>Familie- en vriendendiners</span>
+          </li>
+          <li>
+            <div class="groups-list-icon">💼</div>
+            <span>Bedrijfsuitjes &amp; vergaderingen</span>
+          </li>
+          <li>
+            <div class="groups-list-icon">🍽</div>
+            <span>Aangepast menu op aanvraag</span>
+          </li>
+        </ul>
+        <a href="mailto:info@brasserie-dichtbij.nl" class="btn-primary" style="display:inline-block;margin-top:2rem;">Vraag naar de mogelijkheden</a>
+      </div>
+      <div class="groups-visual">
+        <div class="groups-visual-inner">
+          <div class="big-num">1e</div>
+          <p class="tagline">"De eerste verdieping is voor jullie."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section" style="padding: 6rem 5rem;">
+    <p class="section-tag">Vind ons</p>
+    <h2 class="section-title">Kom langs of reserveer</h2>
+    <div class="contact-grid">
+      <div>
+        <ul class="contact-info-list">
+          <li>
+            <span class="ci-label">Adres</span>
+            <span class="ci-value">Arnhemsestraat 27<br>3811 LG Amersfoort</span>
+          </li>
+          <li>
+            <span class="ci-label">Telefoon</span>
+            <span class="ci-value"><a href="tel:0337676030">033 76 760 30</a></span>
+          </li>
+          <li>
+            <span class="ci-label">E-mail</span>
+            <span class="ci-value"><a href="mailto:info@brasserie-dichtbij.nl">info@brasserie-dichtbij.nl</a></span>
+          </li>
+          <li>
+            <span class="ci-label">Locatie</span>
+            <span class="ci-value">Hartje Amersfoort centrum,<br>goed bereikbaar met OV &amp; fiets</span>
+          </li>
+        </ul>
+        <a href="mailto:info@brasserie-dichtbij.nl" class="contact-cta">
+          Stuur een reserveringsverzoek
+        </a>
+      </div>
+      <div>
+        <table class="hours-table">
+          <tr class="closed">
+            <td>Maandag</td>
+            <td>Gesloten</td>
+          </tr>
+          <tr>
+            <td>Dinsdag</td>
+            <td>11:00 – 16:00</td>
+          </tr>
+          <tr>
+            <td>Woensdag</td>
+            <td>11:00 – 16:00</td>
+          </tr>
+          <tr>
+            <td>Donderdag</td>
+            <td>11:00 – 17:00</td>
+          </tr>
+          <tr>
+            <td>Vrijdag</td>
+            <td>11:00 – 17:00</td>
+          </tr>
+          <tr>
+            <td>Zaterdag</td>
+            <td>11:00 – 17:00</td>
+          </tr>
+          <tr>
+            <td>Zondag</td>
+            <td>12:00 – 16:00 <span style="opacity:0.4;font-size:0.8em">(1e &amp; laatste v/d maand)</span></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="f-logo">Brasserie Dichtbij</span>
+    <span class="f-copy">&copy; 2026 Brasserie Dichtbij &mdash; Amersfoort</span>
+    <div class="f-social">
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">TripAdvisor</a>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+  </script>
+
+</body>
+</html>
